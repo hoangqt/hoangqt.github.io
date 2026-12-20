@@ -5,137 +5,343 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Hoang Tran - Software Developer" />
     <title>Hoang Tran</title>
-    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" href="data:," />
+    <script>
+      try {
+        if (localStorage.getItem("theme") === "dark") {
+          document.documentElement.classList.add("dark-mode");
+        }
+      } catch (e) {}
+    </script>
+    <style>
+      :root {
+        --bg: #fff;
+        --fg: #4a4a4a;
+        --accent: #ff6b35;
+        --border: #000;
+        --sep: #e0e0e0;
+      }
+      .dark-mode {
+        --bg: #1a1a1a;
+        --fg: #e0e0e0;
+        --border: #fff;
+        --sep: #333;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html {
+        background: var(--bg);
+        transition: background-color 0.3s;
+      }
+      body {
+        font:
+          16px/1.6 -apple-system,
+          BlinkMacSystemFont,
+          "Segoe UI",
+          Helvetica,
+          Arial,
+          sans-serif;
+        color: var(--fg);
+        max-width: 900px;
+        margin: 0 auto;
+        padding: 60px 40px;
+        display: grid;
+        gap: 60px;
+        transition: color 0.3s;
+      }
+      header,
+      section,
+      h1,
+      h2,
+      h3 {
+        transition:
+          color 0.3s,
+          border-color 0.3s;
+      }
+      h1,
+      h2,
+      h3 {
+        color: var(--border);
+      }
+      header {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 40px;
+        align-items: start;
+        padding-bottom: 40px;
+        border-bottom: 4px solid var(--border);
+      }
+      header div {
+        display: grid;
+        gap: 16px;
+      }
+      h1 {
+        font-size: 48px;
+        font-weight: 900;
+        letter-spacing: -1px;
+        line-height: 1.1;
+      }
+      header p {
+        font-size: 18px;
+        max-width: 400px;
+      }
+      nav {
+        display: flex;
+        gap: 20px;
+        padding-top: 8px;
+        align-items: center;
+      }
+      nav a {
+        font-size: 14px;
+        font-weight: 700;
+        text-decoration: none;
+        color: var(--accent);
+        border: 2px solid var(--accent);
+        padding: 8px 16px;
+        transition:
+          background-color 0.2s,
+          color 0.2s;
+      }
+      nav a:hover {
+        background: var(--accent);
+        color: var(--bg);
+      }
+      button {
+        background: none;
+        border: none;
+        cursor: pointer;
+        color: inherit;
+        padding: 4px;
+        display: flex;
+        transition: color 0.2s;
+      }
+      button:hover {
+        color: var(--accent);
+      }
+      button svg {
+        width: 20px;
+        height: 20px;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .sun,
+      .dark-mode .moon {
+        display: none;
+      }
+      .dark-mode .sun {
+        display: inline;
+      }
+      section {
+        display: grid;
+        grid-template-columns: 200px 1fr;
+        gap: 40px;
+        align-items: start;
+        border-left: 4px solid var(--border);
+        padding-left: 40px;
+      }
+      h2 {
+        font-size: 20px;
+        font-weight: 900;
+        letter-spacing: 1px;
+        padding-top: 6px;
+      }
+      section > div {
+        display: grid;
+        gap: 32px;
+      }
+      section p {
+        line-height: 1.7;
+        max-width: 600px;
+      }
+      article {
+        padding: 20px 0;
+        border-bottom: 2px solid var(--sep);
+      }
+      .xp article:first-child,
+      article:last-child {
+        border-bottom: none;
+        padding-bottom: 0;
+      }
+      article div {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 20px;
+        align-items: center;
+        margin-bottom: 12px;
+      }
+      h3 {
+        font-size: 18px;
+      }
+      article span {
+        font-size: 13px;
+        font-weight: 500;
+        white-space: nowrap;
+      }
+      ul {
+        list-style: none;
+      }
+      li {
+        font-size: 15px;
+        padding: 6px 0 6px 20px;
+        position: relative;
+      }
+      li::before {
+        content: "–";
+        position: absolute;
+        left: 0;
+        color: var(--accent);
+        font-weight: 700;
+      }
+      @media (max-width: 768px) {
+        body {
+          padding: 40px 24px;
+          gap: 40px;
+        }
+        h1 {
+          font-size: 36px;
+        }
+        header p {
+          font-size: 16px;
+        }
+        header,
+        section {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+        header {
+          padding-bottom: 32px;
+        }
+        section {
+          padding-left: 24px;
+        }
+        h2 {
+          font-size: 18px;
+          padding-top: 0;
+        }
+        article div {
+          grid-template-columns: 1fr;
+          gap: 8px;
+          align-items: start;
+        }
+      }
+      @media (max-width: 480px) {
+        body {
+          padding: 32px 16px;
+          gap: 32px;
+        }
+        h1 {
+          font-size: 28px;
+        }
+        header p {
+          font-size: 14px;
+        }
+        h2,
+        h3 {
+          font-size: 16px;
+        }
+        nav a {
+          font-size: 12px;
+          padding: 6px 12px;
+        }
+      }
+    </style>
   </head>
   <body>
-    <div class="container">
-      <!-- Header -->
-      <header class="header">
-        <div class="header-content">
-          <h1 class="name">Hoang Tran</h1>
-          <p class="tagline">
-            Trying to go to bed smarter than when I woke up.
-          </p>
-        </div>
-        <nav class="header-nav" aria-label="Main Navigation">
-          <a href="https://github.com/hoangqt" class="nav-link">GitHub</a>
-          <button
-            id="theme-toggle"
-            class="theme-toggle"
-            aria-label="Toggle Dark Mode"
-          >
-            <!-- Moon icon (light mode) -->
-            <svg
-              class="theme-icon theme-icon-moon"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
-            </svg>
-            <!-- Sun icon (dark mode) -->
-            <svg
-              class="theme-icon theme-icon-sun"
-              width="20"
-              height="20"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              stroke-width="2"
-              stroke-linecap="round"
-              stroke-linejoin="round"
-            >
-              <circle cx="12" cy="12" r="5"></circle>
-              <line x1="12" y1="1" x2="12" y2="3"></line>
-              <line x1="12" y1="21" x2="12" y2="23"></line>
-              <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
-              <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
-              <line x1="1" y1="12" x2="3" y2="12"></line>
-              <line x1="21" y1="12" x2="23" y2="12"></line>
-              <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
-              <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
-            </svg>
-          </button>
-        </nav>
-      </header>
+    <header>
+      <div>
+        <h1>Hoang Tran</h1>
+        <p>Trying to go to bed smarter than when I woke up.</p>
+      </div>
+      <nav aria-label="Main Navigation">
+        <a href="https://github.com/hoangqt">GitHub</a>
+        <button id="theme-toggle" aria-label="Toggle Dark Mode">
+          <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path
+              class="moon"
+              d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"
+            />
+            <g class="sun">
+              <circle cx="12" cy="12" r="5" />
+              <path
+                d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72 1.42 1.42M1 12h2m18 0h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"
+              />
+            </g>
+          </svg>
+        </button>
+      </nav>
+    </header>
 
-      <!-- About Section -->
-      <section class="section about">
-        <h2 class="section-title">ABOUT</h2>
-        <div class="section-content">
-          <p>
-            Help teams getting things out the door.
-          </p>
-        </div>
-      </section>
+    <section>
+      <h2>ABOUT</h2>
+      <div><p>Help teams getting things out the door.</p></div>
+    </section>
 
-      <!-- Experience Section -->
-      <section class="section experience">
-        <h2 class="section-title">EXPERIENCE</h2>
-        <div class="section-content">
-          <article class="experience-item">
-            <div class="experience-header">
-              <h3 class="experience-title">SDET</h3>
-              <span class="experience-date"
-                >Magnet Forensics (January 2026 – Present)</span
-              >
-            </div>
-	    <ul class="activity-list">
-              <li>Herder of digital bits.</li>
-            </ul>
-          </article>
+    <section class="xp">
+      <h2>EXPERIENCE</h2>
+      <div>
+        <article>
+          <div>
+            <h3>SDET</h3>
+            <span>Magnet Forensics (January 2026 – Present)</span>
+          </div>
+          <ul>
+            <li>Herder of digital bits.</li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h3>Builder</h3>
+            <span>Career break (April–December 2025)</span>
+          </div>
+          <ul>
+            <li>Building personal projects with AI.</li>
+          </ul>
+        </article>
+        <article>
+          <div>
+            <h3>Software Developer</h3>
+            <span>IBM (April 1998 – April 2025)</span>
+          </div>
+          <ul>
+            <li>
+              Worked on IBM QRadar SIEM and previously, IBM Cognos Analytics.
+            </li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-          <article class="experience-item">
-            <div class="experience-header">
-              <h3 class="experience-title">Builder</h3>
-              <span class="experience-date"
-                >Career break (April–December 2025)</span
-              >
-            </div>
-            <ul class="activity-list">
-              <li>Building personal projects with AI.</li>
-            </ul>
-          </article>
+    <section>
+      <h2>EXTRACURRICULAR</h2>
+      <div>
+        <article>
+          <div>
+            <h3>Long distance walking</h3>
+            <span>1k+ (2023 – Present)</span>
+          </div>
+          <ul>
+            <li>
+              Camino Frances from St-Jean-Pied-de-Port to Santiago de Compostela
+            </li>
+            <li>Via Francigena from Lucca to Siena in Italy</li>
+          </ul>
+        </article>
+      </div>
+    </section>
 
-          <article class="experience-item">
-            <div class="experience-header">
-              <h3 class="experience-title">Software Developer</h3>
-              <span class="experience-date">IBM (April 1998 – April 2025)</span>
-            </div>
-            <ul class="activity-list">
-              <li>
-                Worked on IBM QRadar SIEM and previously, IBM Cognos Analytics.
-              </li>
-            </ul>
-          </article>
-        </div>
-      </section>
-
-      <!-- Extracurricular Section -->
-      <section class="section extracurricular">
-        <h2 class="section-title">EXTRACURRICULAR</h2>
-        <div class="section-content">
-          <article class="activity-item">
-            <div class="activity-header">
-              <h3 class="activity-title">Long distance walking</h3>
-              <span class="activity-date">1k+ (2023 – Present)</span>
-            </div>
-            <ul class="activity-list">
-              <li>
-                Camino Frances from St-Jean-Pied-de-Port to Santiago de
-                Compostela
-              </li>
-              <li>Via Francigena from Lucca to Siena in Italy</li>
-            </ul>
-          </article>
-        </div>
-      </section>
-    </div>
-    <script src="script.js"></script>
+    <script>
+      document.getElementById("theme-toggle").addEventListener("click", () => {
+        const d = document.documentElement.classList.toggle("dark-mode");
+        try {
+          localStorage.setItem("theme", d ? "dark" : "light");
+        } catch (e) {}
+      });
+    </script>
   </body>
 </html>
